@@ -1,0 +1,26 @@
+name: self-sustaining-agent
+version: 0.2.0
+description: >
+  A reinforcement learning environment where an AI agent must fund its own
+  operation by accepting tasks under uncertainty. Features regime-based
+  dynamic difficulty and strategic decision-making.
+author: your-hf-username  # ⚠️ REPLACE before deploying!
+tags:
+  - survival
+  - self-funding
+  - resource-management
+  - decision-making
+  - single-agent
+action_space:
+  type: discrete
+  choices: [skip, accept]
+observation_space:
+  money: float
+  money_level: enum[low, mid, high]
+  task_type: enum[standard, premium, none]
+  potential_revenue: float
+  token_cost: float
+  step: int
+  message: str
+max_steps: 30
+reward_range: [-20, 15]
